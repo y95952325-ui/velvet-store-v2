@@ -4,97 +4,102 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}{{ cfg.STORE_NAME }} — {{ cfg.STORE_TAGLINE }}{% endblock %}</title>
-    <meta name="description" content="{% block desc %}{{ cfg.STORE_TAGLINE }}. Shop curated clothing — shirts, dresses, outerwear and more — with fast delivery and easy returns.{% endblock %}">
-    <meta property="og:site_name" content="{{ cfg.STORE_NAME }}">
-    <meta property="og:title" content="{{ self.title() }}">
-    <meta property="og:description" content="{{ self.desc() }}">
-    {% block og %}{% endblock %}
-    <meta name="theme-color" content="#ff6b00">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff6b00'/%3E%3Ctext x='16' y='23' font-size='20' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EN%3C/text%3E%3C/svg%3E">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/store.css') }}?v=7">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/premium-motion.css') }}?v=1">
+    <meta name="description" content="{% block desc %}{{ cfg.STORE_TAGLINE }}. Curated luxury fashion for Men, Women, and Kids.{% endblock %}">
+    <meta name="theme-color" content="#111111">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/store.css') }}?v=8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/luxury.css') }}?v=1">
     {% block head %}{% endblock %}
 </head>
 <body>
 {% if cfg.ANNOUNCEMENT %}<div class="announce">{{ cfg.ANNOUNCEMENT }}</div>{% endif %}
-<header class="site-header">
-    <div class="container header-inner">
-        <a href="/" class="logo" aria-label="{{ cfg.STORE_NAME }} home"><span class="logo-mark"><i class="fas fa-shirt"></i></span>{{ cfg.STORE_NAME }}</a>
-        <form class="search" id="searchForm" action="/" method="get" role="search">
-            <select name="cat" id="catSelect" aria-label="Category"><option value="">All categories</option></select>
-            <input type="search" name="q" id="searchInput" placeholder="Search shirts, dresses, jackets…" aria-label="Search products" autocomplete="off">
-            <button type="submit" aria-label="Search"><i class="fas fa-search"></i></button>
-        </form>
-        <div class="header-actions">
-            <a class="icon-btn" href="/track"><i class="fas fa-box"></i><span>Track order</span></a>
-            <a class="icon-btn" href="/?wishlist=1"><i class="far fa-heart"></i><span>Wishlist</span><b class="badge" id="wishBadge" data-n="0"></b></a>
-            <button class="icon-btn" id="openCart" type="button" aria-label="Open cart"><i class="fas fa-shopping-bag"></i><span>Cart</span><b class="badge" id="cartBadge" data-n="0"></b></button>
+
+<header class="lux-header">
+    <div class="container lux-nav-bar">
+        <nav aria-label="Primary">
+            <ul class="lux-nav-links" id="mainNav">
+                <li><a href="/?section=Men" data-sec="Men">Men</a></li>
+                <li><a href="/?section=Women" data-sec="Women">Women</a></li>
+                <li><a href="/?section=Kids" data-sec="Kids">Kids</a></li>
+                <li><a href="/?sale=1" data-sec="Sale" class="sale-link">Sale</a></li>
+                <li><a href="/lookbook">Lookbook</a></li>
+            </ul>
+        </nav>
+
+        <a href="/" class="lux-brand" aria-label="{{ cfg.STORE_NAME }} home">{{ cfg.STORE_NAME }}</a>
+
+        <div class="lux-actions">
+            <button class="lux-icon-btn" id="toggleSearch" type="button" aria-label="Search">
+                <i class="fas fa-magnifying-glass"></i>
+            </button>
+            <a class="lux-icon-btn" href="/?wishlist=1" aria-label="Favorites">
+                <i class="far fa-heart"></i>
+                <b class="badge" id="wishBadge" data-n="0"></b>
+            </a>
+            <button class="lux-icon-btn" id="openCart" type="button" aria-label="Shopping cart">
+                <i class="fas fa-bag-shopping"></i>
+                <b class="badge" id="cartBadge" data-n="0"></b>
+            </button>
+            <a class="lux-icon-btn" href="/track" aria-label="Track order" title="Track order">
+                <i class="far fa-user"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="lux-search-bar" id="searchDrawer">
+        <div class="container">
+            <form class="lux-search-inner" id="searchForm" action="/" method="get" role="search">
+                <i class="fas fa-magnifying-glass" style="color:#666"></i>
+                <input type="search" name="q" id="searchInput" placeholder="Search coats, dresses, shirts, tailored trousers…" autocomplete="off">
+                <select name="cat" id="catSelect" aria-label="Category" style="border:none;background:transparent;font-weight:600;outline:none">
+                    <option value="">All Categories</option>
+                </select>
+                <button type="submit" class="btn" style="background:#111;border-radius:0;padding:10px 22px">Search</button>
+            </form>
         </div>
     </div>
 </header>
-<nav class="main-nav" aria-label="Primary"><div class="container"><ul id="mainNav">
-    <li><a href="/" data-nav="home">Home</a></li>
-    <li><a href="/?sort=new" data-nav="new">New arrivals</a></li>
-    <li><a href="/?sort=best" data-nav="best">Best sellers</a></li>
-    <li><a href="/lookbook">Lookbook</a></li>
-    <li><a href="/about">About</a></li>
-    <li><a href="/contact">Contact</a></li>
-    <li><a href="/track">Track order</a></li>
-    <li><a href="/policies/shipping-returns">Shipping &amp; returns</a></li>
-</ul></div></nav>
 
 {% block content %}{% endblock %}
 
-<footer class="site-footer">
+<footer class="site-footer" style="background:#111;color:#FAF9F6;margin-top:80px">
     <div class="container">
         <div class="foot-grid">
             <div>
-                <a class="logo" href="/"><span class="logo-mark"><i class="fas fa-shirt"></i></span>{{ cfg.STORE_NAME }}</a>
-                <p style="font-size:14px;max-width:300px">{{ cfg.STORE_TAGLINE }}.</p>
+                <a class="lux-brand" href="/" style="color:#fff;font-size:26px">{{ cfg.STORE_NAME }}</a>
+                <p style="font-size:14px;max-width:300px;color:#aaa;margin-top:12px">{{ cfg.STORE_TAGLINE }}.</p>
             </div>
-            <div><h5>Shop</h5><a href="/">All products</a><a href="/?sort=new">New arrivals</a><a href="/?sort=best">Best sellers</a><a href="/lookbook">Lookbook</a></div>
-            <div><h5>Help</h5><a href="/track">Track your order</a><a href="/about">About us</a><a href="/contact">Contact</a><a href="/policies/shipping-returns">Shipping &amp; returns</a><a href="/policies/terms">Terms of service</a><a href="/policies/privacy">Privacy policy</a></div>
-            <div><h5>Contact</h5>
-                {% if cfg.SUPPORT_PHONE %}<a href="tel:{{ cfg.SUPPORT_PHONE }}"><i class="fas fa-phone"></i> {{ cfg.SUPPORT_PHONE }}</a>{% endif %}
-                {% if cfg.SUPPORT_EMAIL %}<a href="mailto:{{ cfg.SUPPORT_EMAIL }}"><i class="fas fa-envelope"></i> {{ cfg.SUPPORT_EMAIL }}</a>{% endif %}
-                {% if not cfg.SUPPORT_PHONE and not cfg.SUPPORT_EMAIL %}<a href="/track">Order support</a>{% endif %}
+            <div><h5>Collections</h5><a href="/?section=Women">Women</a><a href="/?section=Men">Men</a><a href="/?section=Kids">Kids</a><a href="/?sale=1">Archive Sale</a></div>
+            <div><h5>Client Care</h5><a href="/track">Track your order</a><a href="/about">Our Story</a><a href="/contact">Contact</a><a href="/policies/shipping-returns">Shipping &amp; returns</a></div>
+            <div><h5>Concierge</h5>
+                {% if cfg.SUPPORT_PHONE %}<a href="tel:{{ cfg.SUPPORT_PHONE }}">{{ cfg.SUPPORT_PHONE }}</a>{% endif %}
+                {% if cfg.SUPPORT_EMAIL %}<a href="mailto:{{ cfg.SUPPORT_EMAIL }}">{{ cfg.SUPPORT_EMAIL }}</a>{% endif %}
+                <a href="/policies/privacy">Privacy &amp; Terms</a>
             </div>
         </div>
-        <div class="copy"><span>&copy; {{ year }} {{ cfg.STORE_NAME }}. All rights reserved.</span><span>Secure ordering · Genuine products</span></div>
+        <div class="copy" style="border-top-color:#262626"><span>&copy; {{ year }} {{ cfg.STORE_NAME }}. All rights reserved.</span><span>Complimentary delivery over {{ cfg.CURRENCY }}{{ '{:,.0f}'.format(cfg.FREE_SHIPPING_THRESHOLD) }}</span></div>
     </div>
 </footer>
-{% if cfg.WHATSAPP_NUMBER %}<a class="wa" href="https://wa.me/{{ cfg.WHATSAPP_NUMBER }}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>{% endif %}
 
 <div class="shade" id="shade"></div>
 <aside class="drawer" id="drawer" aria-label="Shopping cart" aria-hidden="true">
-    <header><h2>Your cart</h2><button class="x" id="closeCart" type="button" aria-label="Close cart">&times;</button></header>
+    <header><h2>Shopping Bag</h2><button class="x" id="closeCart" type="button" aria-label="Close cart">&times;</button></header>
     <div class="body" id="cartBody"></div>
     <footer id="cartFoot"></footer>
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<style>
-#nexusChatToggle{position:fixed;right:22px;bottom:22px;z-index:1000;border:0;border-radius:50%;width:58px;height:58px;background:#ff6b00;color:#fff;font-size:22px;box-shadow:0 8px 25px #0003;cursor:pointer}
-#nexusChat{display:none;position:fixed;right:22px;bottom:90px;width:min(360px,calc(100vw - 30px));height:440px;z-index:1001;background:#fff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 12px 40px #0003;overflow:hidden;flex-direction:column;color:#222}
-#nexusChat.open{display:flex}#nexusChat header{background:#202631;color:white;padding:13px 15px;display:flex;justify-content:space-between;align-items:center}#nexusChat header button{background:none;color:white;border:0;font-size:22px;cursor:pointer}
-#nexusChatMessages{padding:12px;overflow:auto;flex:1;background:#f7f8fa}#nexusChatMessages .msg{padding:9px 11px;border-radius:12px;margin:7px 0;max-width:90%;white-space:pre-wrap;font-size:13px}#nexusChatMessages .bot{background:#fff;border:1px solid #e5e7eb}#nexusChatMessages .user{background:#ffeadb;margin-left:auto}#nexusChatMessages a{color:#e65f00;text-decoration:underline}
-#nexusChatForm{display:flex;gap:6px;padding:10px;border-top:1px solid #eee}#nexusChatForm input{min-width:0;flex:1;padding:10px;border:1px solid #ddd;border-radius:8px}#nexusChatForm button{background:#ff6b00;color:#fff;border:0;border-radius:8px;padding:0 14px}
-</style>
-<button id="nexusChatToggle" aria-label="Chat with store assistant"><i class="fas fa-comments"></i></button>
-<section id="nexusChat" aria-label="Store assistant"><header><b>Store Assistant</b><button id="nexusChatClose" aria-label="Close">×</button></header><div id="nexusChatMessages"><div class="msg bot">أهلًا بك! أقدر أساعدك تختار قطعة مناسبة حسب ميزانيتك أو تتابع طلبك. ما الذي تحتاجه؟</div></div><form id="nexusChatForm"><input id="nexusChatInput" maxlength="500" placeholder="اكتب ميزانيتك أو رقم الطلب…" required><button type="submit">إرسال</button></form></section>
-<script>
-(()=>{const panel=document.getElementById('nexusChat'),messages=document.getElementById('nexusChatMessages');document.getElementById('nexusChatToggle').onclick=()=>panel.classList.toggle('open');document.getElementById('nexusChatClose').onclick=()=>panel.classList.remove('open');
-function add(text,who,products=[]){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;messages.appendChild(d);products.forEach(p=>{const x=document.createElement('div');x.className='msg bot';const a=document.createElement('a');a.href=p.url;a.textContent=p.name+' — '+p.price;a.target='_self';x.appendChild(a);messages.appendChild(x)});messages.scrollTop=messages.scrollHeight}
-document.getElementById('nexusChatForm').addEventListener('submit',async e=>{e.preventDefault();const input=document.getElementById('nexusChatInput'),message=input.value.trim();if(!message)return;input.value='';add(message,'user');try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message})});const d=await r.json();if(!r.ok)throw new Error(d.error||'تعذر إرسال الرسالة');add(d.text||'لم أفهم طلبك.', 'bot',d.products||[])}catch(err){add(err.message,'bot')}});
-})();
-</script>
-<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top" title="Back to top"><i class="fas fa-arrow-up"></i></button>
 
+<script>
+document.getElementById('toggleSearch')?.addEventListener('click', () => {
+    const d = document.getElementById('searchDrawer');
+    d.classList.toggle('open');
+    if (d.classList.contains('open')) document.getElementById('searchInput')?.focus();
+});
+</script>
 <script id="nexus-config" type="application/json">{{ {'currency': cfg.CURRENCY, 'freeShip': cfg.FREE_SHIPPING_THRESHOLD, 'shipFee': cfg.SHIPPING_FEE} | tojson }}</script>
-<script src="{{ url_for('static', filename='js/store.js') }}?v=7"></script>
+<script src="{{ url_for('static', filename='js/store.js') }}?v=8"></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>
