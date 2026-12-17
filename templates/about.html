@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}About us — {{ cfg.STORE_NAME }}{% endblock %}
+{% block desc %}The story behind {{ cfg.STORE_NAME }}: carefully sourced clothing, honest materials and pieces made to be worn for years.{% endblock %}
+{% block content %}
+<main class="container page about">
+    <section class="about-hero">
+        <div class="about-hero-text">
+            <small>Our story</small>
+            <h1>Clothing chosen slowly,<br>worn for years</h1>
+            <p>{{ cfg.STORE_NAME }} started with a simple frustration: closets full of clothes, nothing worth keeping. We source garments the way a good tailor chooses fabric — slowly, deliberately, and only when it deserves to be worn.</p>
+            <a href="#values" class="btn">What we stand for <i class="fas fa-arrow-down"></i></a>
+        </div>
+        <div class="about-hero-img"><img src="{{ url_for('static', filename='uploads/boutique.jpg') }}" alt="Inside the {{ cfg.STORE_NAME }} atelier" loading="eager"></div>
+    </section>
+
+    <section class="stat-band" aria-label="Store in numbers">
+        <div><b class="count" data-count="12">0</b><span>curated brands</span></div>
+        <div><b class="count" data-count="350">0</b><span>pieces shipped monthly</span></div>
+        <div><b class="count" data-count="98">0</b><span>% happy customers</span></div>
+        <div><b class="count" data-count="14">0</b><span>day easy returns</span></div>
+    </section>
+
+    <section class="values" id="values">
+        <h2>What we stand for</h2>
+        <div class="value-grid">
+            <div class="value-card"><i class="fas fa-leaf"></i><h3>Honest materials</h3><p>Natural fibres first: cotton, linen, wool and cashmere. Every fabric is chosen for how it feels and how long it lasts.</p></div>
+            <div class="value-card"><i class="fas fa-hand-holding-heart"></i><h3>Small makers</h3><p>We work with independent studios and family-run workshops, not faceless factories. Fewer pieces, made properly.</p></div>
+            <div class="value-card"><i class="fas fa-rotate-left"></i><h3>Buy once, wear long</h3><p>Trend-chasing is expensive for you and the planet. We stock timeless cuts that survive seasons, not weeks.</p></div>
+            <div class="value-card"><i class="fas fa-magnifying-glass"></i><h3>Checked by hand</h3><p>Every garment is inspected — stitching, buttons, finish — before it leaves our studio. If we wouldn't wear it, we don't ship it.</p></div>
+        </div>
+    </section>
+
+    <section class="cta-band">
+        <h2>Find your next favourite piece</h2>
+        <p>New drops land every season. Start with the best-sellers.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+            <a class="btn" href="/?sort=best">Shop best sellers <i class="fas fa-arrow-right"></i></a>
+            <a class="btn btn-ghost" href="/lookbook">Browse the lookbook</a>
+        </div>
+    </section>
+</main>
+{% endblock %}
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const counters = document.querySelectorAll('.count');
+  const paint = el => { el.textContent = Number(el.dataset.count).toLocaleString() + (el.dataset.count === '98' ? '%' : '+'); };
+  if (reduced || !('IntersectionObserver' in window)) { counters.forEach(paint); return; }
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    io.unobserve(en.target);
+    const el = en.target, target = +el.dataset.count, t0 = performance.now();
+    const tick = now => { const k = Math.min(1, (now - t0) / 1200), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(target * e).toLocaleString() + (el.dataset.count === '98' ? '%' : (k === 1 ? '+' : ''));
+      if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }), {threshold: .4});
+  counters.forEach(el => io.observe(el));
+});
+</script>
+{% endblock %}

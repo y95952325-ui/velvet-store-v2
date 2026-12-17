@@ -1,0 +1,55 @@
+NEXUS PREMIUM FLASK ECOMMERCE TEMPLATE
+REGULAR SINGLE-WEBSITE LICENSE
+
+IMPORTANT: This is a commercial template license draft supplied with the product.
+The seller/platform's final license terms and applicable law take precedence where
+required. Obtain legal review before commercial publication.
+
+1. GRANT
+After a valid purchase, the purchaser receives a non-exclusive, non-transferable,
+limited license to install, modify, and operate one (1) end-product website for
+one business or project.
+
+2. PERMITTED USE
+- Install the template on one production website and its corresponding staging
+  or local development environment.
+- Modify source files, styles, text, images, and configuration for that website.
+- Use the resulting website for personal or commercial business activity.
+- Keep reasonable private backups for that licensed website.
+
+3. NOT PERMITTED
+- Resell, sublicense, rent, lease, publish, share, or redistribute the template
+  or substantial portions of its source files as a standalone product.
+- Make the source code available to others except contractors who need access to
+  build or maintain the one licensed website and are bound by confidentiality.
+- Use one purchase to build multiple unrelated production websites or client
+  projects.
+- Claim ownership of the original NEXUS template or remove applicable copyright
+  and attribution notices in source/license files.
+- Redistribute included third-party assets contrary to their own licenses.
+
+4. OWNERSHIP
+The original NEXUS template and its underlying intellectual property remain with
+its copyright owner. The purchaser owns their original content, branding, and
+independent modifications, subject to third-party rights and this license.
+
+5. THIRD-PARTY COMPONENTS
+Python packages, fonts, icons, images, and other third-party materials remain
+subject to their respective licenses. This license does not override them.
+
+6. SUPPORT AND UPDATES
+Support, update period, response times, and compatibility commitments are only
+those explicitly stated on the product listing at the time of purchase. No
+unwritten lifetime support or update commitment is included.
+
+7. REFUNDS AND WARRANTIES
+Refunds are governed by the marketplace's rules and applicable law. The template
+is supplied as a configurable software product; compatibility depends on the
+purchaser's hosting environment and configuration. Nothing here excludes rights
+that cannot legally be excluded.
+
+8. TERMINATION
+This license terminates if the purchaser materially breaches its restrictions
+and fails to remedy the breach where a remedy period is legally required.
+
+For licensing questions, contact the seller through the marketplace order page.
