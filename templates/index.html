@@ -1,68 +1,75 @@
 {% extends "base.html" %}
 {% block content %}
-<main class="container">
-    <section class="hero" aria-roledescription="carousel" aria-label="Featured">
-        <div class="hero-text" aria-live="polite">
-            <small id="heroKicker">New season drop</small>
-            <h1 id="heroTitle">Style that moves with you</h1>
-            <p id="heroCopy">Hand-picked clothing from independent studios and trusted makers.</p>
-            <a href="#shop" class="btn" id="heroCta">Shop the collection <i class="fas fa-arrow-right"></i></a>
-            <div class="hero-stats" aria-label="Store highlights">
-                <div><strong>01</strong><span>Curated styles</span></div>
-                <div><strong>02</strong><span>Secure checkout</span></div>
-                <div><strong>03</strong><span>Human support</span></div>
-            </div>
+<section class="lux-hero" aria-label="Latest Collection">
+    <img class="lux-hero-bg" id="heroBgImage" src="https://unsplash.com" alt="Autumn Winter Collection">
+    <div class="lux-hero-overlay"></div>
+    <div class="container">
+        <div class="lux-hero-content">
+            <span class="lux-hero-kicker" id="heroKicker">AUTUMN / WINTER COLLECTION</span>
+            <h1 class="lux-hero-title" id="heroTitle">Effortless Tailoring &amp; Modern Silhouettes</h1>
+            <p class="lux-hero-copy" id="heroCopy">Discover precision-cut outerwear, fluid silks, and everyday luxury crafted from the world’s finest textiles.</p>
+            <a href="#shop" class="lux-btn-primary" id="heroCta">Shop Now <i class="fas fa-arrow-right"></i></a>
         </div>
-        <div class="hero-visual" aria-label="Featured product">
-            <div class="hero-orbit hero-orbit-one"></div>
-            <div class="hero-orbit hero-orbit-two"></div>
-            <a class="hero-product" id="heroProductLink" href="#shop" aria-label="Explore featured product">
-                <span class="hero-product-kicker"><i class="fas fa-sparkles"></i> EDITOR'S PICK</span>
-                <img id="heroProductImage" src="" alt="Featured clothing piece" loading="eager">
-                <span class="hero-product-caption">
-                    <span><small>FEATURED PIECE</small><b id="heroProductName">Signature style</b></span>
-                    <span class="hero-product-price" id="heroProductPrice"></span>
-                </span>
-            </a>
-            <div class="hero-float hero-float-top"><i class="fas fa-shield-check"></i><span><b>Quality fabrics</b><small>Made to last</small></span></div>
-            <div class="hero-float hero-float-bottom"><i class="fas fa-truck-fast"></i><span><b>Ready to wear</b><small>Fast, reliable delivery</small></span></div>
+    </div>
+</section>
+
+<main class="container" id="shop">
+    <!-- Quick-Access Search & Attribute Filters -->
+    <div class="lux-filter-bar" aria-label="Quick Filters">
+        <div class="lux-filter-group">
+            <span class="lux-filter-label">Department:</span>
+            <button type="button" class="lux-pill on" data-filter-sec="">All</button>
+            <button type="button" class="lux-pill" data-filter-sec="Women">Women</button>
+            <button type="button" class="lux-pill" data-filter-sec="Men">Men</button>
+            <button type="button" class="lux-pill" data-filter-sec="Kids">Kids</button>
+            <button type="button" class="lux-pill" data-filter-sale="1" style="color:#B81D24">Sale</button>
         </div>
-        <div class="hero-dots" id="heroDots"></div>
-    </section>
 
-    <section class="trust" aria-label="Why shop with us">
-        <div><i class="fas fa-truck-fast"></i><p><b>Fast delivery</b><span>Free over {{ cfg.CURRENCY }}{{ '{:,.0f}'.format(cfg.FREE_SHIPPING_THRESHOLD) }}</span></p></div>
-        <div><i class="fas fa-shield-halved"></i><p><b>Quality guaranteed</b><span>Checked piece by piece</span></p></div>
-        <div><i class="fas fa-rotate-left"></i><p><b>Easy returns</b><span>See return policy</span></p></div>
-        <div><i class="fas fa-headset"></i><p><b>Real support</b><span>Talk to a human</span></p></div>
-    </section>
+        <div class="lux-filter-group">
+            <span class="lux-filter-label">Size:</span>
+            <button type="button" class="lux-pill" data-filter-size="S">S</button>
+            <button type="button" class="lux-pill" data-filter-size="M">M</button>
+            <button type="button" class="lux-pill" data-filter-size="L">L</button>
+            <button type="button" class="lux-pill" data-filter-size="XL">XL</button>
+        </div>
 
-    <div class="marquee" aria-hidden="true"><div class="marquee-track">
-        <span>New season drop</span><i class="fas fa-star-of-life"></i><span>Free shipping over {{ cfg.CURRENCY }}{{ '{:,.0f}'.format(cfg.FREE_SHIPPING_THRESHOLD) }}</span><i class="fas fa-star-of-life"></i><span>Easy 14-day returns</span><i class="fas fa-star-of-life"></i><span>Code VELVET10 for 10% off</span><i class="fas fa-star-of-life"></i>
-        <span>New season drop</span><i class="fas fa-star-of-life"></i><span>Free shipping over {{ cfg.CURRENCY }}{{ '{:,.0f}'.format(cfg.FREE_SHIPPING_THRESHOLD) }}</span><i class="fas fa-star-of-life"></i><span>Easy 14-day returns</span><i class="fas fa-star-of-life"></i><span>Code VELVET10 for 10% off</span><i class="fas fa-star-of-life"></i>
-    </div></div>
+        <div class="lux-filter-group">
+            <span class="lux-filter-label">Color:</span>
+            <button type="button" class="lux-color-dot" data-filter-color="Black" style="background:#111111" title="Black"></button>
+            <button type="button" class="lux-color-dot" data-filter-color="White" style="background:#FFFFFF" title="White"></button>
+            <button type="button" class="lux-color-dot" data-filter-color="Beige" style="background:#D8CBB8" title="Beige / Cream"></button>
+            <button type="button" class="lux-color-dot" data-filter-color="Navy" style="background:#1E2D4A" title="Navy"></button>
+            <button type="button" class="lux-color-dot" data-filter-color="Olive" style="background:#4A5D4E" title="Olive"></button>
+        </div>
 
-    <section class="cats" id="catCards" aria-label="Shop by category"></section>
+        <div class="lux-filter-group">
+            <span class="lux-filter-label">Max Price: <b id="priceLabel"></b></span>
+            <input type="range" id="priceRange" min="0" max="10000" step="100" value="10000" style="accent-color:#111;cursor:pointer">
+        </div>
+    </div>
 
-    <div class="shop" id="shop">
-        <aside class="sidebar" aria-label="Filters">
-            <section><h4>Max price: <span id="priceLabel"></span></h4><input type="range" id="priceRange" min="0" max="5000" step="50" value="5000" aria-label="Maximum price"></section>
-            <section><h4>Brand</h4><div class="chips" id="brandChips"></div></section>
-            <section><label class="chip" style="display:inline-flex;gap:8px;cursor:pointer"><input type="checkbox" id="inStockOnly"> In stock only</label></section>
-            <section><h4>Newsletter</h4>
-                <p style="font-size:13px;color:var(--muted);margin-bottom:10px">New arrivals and offers, no spam.</p>
-                <form class="news" id="newsForm"><input type="email" id="newsEmail" placeholder="Email address" required aria-label="Email address"><button class="btn" style="padding:9px 14px" type="submit">Join</button></form>
-            </section>
-        </aside>
-        <section aria-live="polite">
-            <div class="toolbar">
-                <div><h2 id="listTitle">All pieces</h2><span class="count" id="resultCount"></span></div>
-                <label><span class="sr-only">Sort</span>
-                <select id="sortSelect"><option value="featured">Featured</option><option value="new">Newest</option><option value="best">Best sellers</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="rating">Top rated</option></select></label>
-            </div>
-            <div class="grid" id="productsGrid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
-        </section>
+    <div class="toolbar" style="margin-bottom:24px;border-bottom:1px solid #E8E5DF;padding-bottom:14px">
+        <div>
+            <h2 id="listTitle" style="font-family:var(--font-serif);font-size:32px;margin:0">Curated Collection</h2>
+            <span class="count" id="resultCount"></span>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center">
+            <select id="catSelectInline" aria-label="Category" style="padding:8px 12px;border:1px solid #E8E5DF;background:#fff;font-size:13px">
+                <option value="">All Categories</option>
+            </select>
+            <select id="sortSelect" aria-label="Sort" style="padding:8px 12px;border:1px solid #E8E5DF;background:#fff;font-size:13px">
+                <option value="featured">Featured</option>
+                <option value="new">New Arrivals</option>
+                <option value="best">Best Sellers</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="grid" id="productsGrid">
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
     </div>
 </main>
 {% endblock %}
-{% block scripts %}<script src="{{ url_for('static', filename='js/home.js') }}?v=7"></script>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/home.js') }}?v=8"></script>{% endblock %}
