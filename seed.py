@@ -326,7 +326,7 @@ for p in PRODUCTS:
         "rating, is_new, is_bestseller, short_specs, description, full_specs, sizes, colors, created_at) "
         "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
         (p[0], p[1], "Velvet Atelier", p[2], p[3], p[4], p[5], p[6], p[7], p[8], p[9], p[10],
-         p[11], p[12], json.dumps(p[13]), json.dumps(p[14]), "2026-12-17T00:00:00Z"))
+         p[11], json.dumps(p[12] if isinstance(p[12], dict) else {}), json.dumps(p[13]), json.dumps(p[14]), "2026-12-17T00:00:00Z"))
 db.commit()
 print("seeded", db.execute("SELECT COUNT(*) FROM products").fetchone()[0], "products")
 db.close()
