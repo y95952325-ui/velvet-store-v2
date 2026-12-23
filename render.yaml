@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: velvet-store
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --workers 2 --bind 0.0.0.0:$PORT app:app
+    healthCheckPath: /healthz
+    disk:
+      name: velvet-store-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: APP_ENV
+        value: production
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SITE_URL
+        sync: false
+      - key: DATABASE_PATH
+        value: /var/data/store.db
+      - key: UPLOAD_FOLDER
+        value: /var/data/uploads
+      - key: STORE_NAME
+        value: Velvet
+      - key: CURRENCY_SYMBOL
+        value: EGP
+      - key: CURRENCY_CODE
+        value: EGP

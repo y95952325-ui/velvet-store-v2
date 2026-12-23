@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Contact us — {{ cfg.STORE_NAME }}{% endblock %}
+{% block desc %}Questions about sizing, orders or returns? Reach the {{ cfg.STORE_NAME }} team — we reply within one business day.{% endblock %}
+{% block content %}
+<main class="container page">
+    <div class="contact-grid">
+        <section>
+            <small class="kicker">We're here to help</small>
+            <h1>Talk to us</h1>
+            <p style="color:var(--muted);margin:10px 0 24px;max-width:44ch">Sizing advice, order updates, returns — a real person answers every message, usually within one business day.</p>
+            <div class="contact-cards">
+                {% if cfg.SUPPORT_EMAIL %}
+                <a class="contact-card" href="mailto:{{ cfg.SUPPORT_EMAIL }}"><i class="fas fa-envelope"></i><div><b>Email</b><span>{{ cfg.SUPPORT_EMAIL }}</span></div></a>
+                {% endif %}
+                {% if cfg.SUPPORT_PHONE %}
+                <a class="contact-card" href="tel:{{ cfg.SUPPORT_PHONE }}"><i class="fas fa-phone"></i><div><b>Phone</b><span>{{ cfg.SUPPORT_PHONE }}</span></div></a>
+                {% endif %}
+                {% if cfg.WHATSAPP_NUMBER %}
+                <a class="contact-card" href="https://wa.me/{{ cfg.WHATSAPP_NUMBER }}" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i><div><b>WhatsApp</b><span>Chat with us now</span></div></a>
+                {% endif %}
+                <div class="contact-card"><i class="fas fa-clock"></i><div><b>Hours</b><span>Sat–Thu, 10:00–19:00</span></div></div>
+            </div>
+            <div class="panel" style="margin-top:20px">
+                <h3 style="margin-bottom:8px">Before you write</h3>
+                <p style="font-size:14px;color:var(--muted)">Order updates are fastest through the <a href="/track" style="text-decoration:underline">tracking page</a> or the store assistant chat — you get a status answer instantly, day or night.</p>
+            </div>
+        </section>
+        <section class="panel contact-form-panel">
+            <h2 style="margin-bottom:16px">Send a message</h2>
+            <form id="contactForm" novalidate>
+                <div class="field"><label for="cName">Your name *</label><input id="cName" required maxlength="100" autocomplete="name"></div>
+                <div class="field"><label for="cEmail">Email *</label><input id="cEmail" type="email" required maxlength="120" autocomplete="email"></div>
+                <div class="field"><label for="cTopic">Topic</label>
+                    <select id="cTopic"><option>Sizing &amp; product advice</option><option>Order status</option><option>Returns &amp; exchanges</option><option>Wholesale / press</option><option>Something else</option></select></div>
+                <div class="field"><label for="cMsg">Message *</label><textarea id="cMsg" rows="5" required maxlength="1000" placeholder="Tell us how we can help…"></textarea></div>
+                <button class="btn btn-block" type="submit"><i class="fas fa-paper-plane"></i> Send message</button>
+                <p id="contactError" class="alert alert-bad" hidden style="margin-top:12px"></p>
+            </form>
+            <div id="contactDone" hidden style="text-align:center;padding:40px 10px">
+                <i class="fas fa-circle-check" style="font-size:46px;color:var(--primary);margin-bottom:14px"></i>
+                <h3>Message received</h3>
+                <p style="color:var(--muted);margin:8px 0 18px">Thanks for reaching out — we'll get back to you within one business day.</p>
+                <a class="btn btn-ghost" href="/">Back to the store</a>
+            </div>
+        </section>
+    </div>
+</main>
+{% endblock %}
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.getElementById('contactForm');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const err = document.getElementById('contactError');
+    if (!form.reportValidity()) return;
+    const email = document.getElementById('cEmail').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'Please enter a valid email address.'; err.hidden = false; return; }
+    err.hidden = true;
+    form.hidden = true;
+    document.getElementById('contactDone').hidden = false;
+  });
+});
+</script>
+{% endblock %}

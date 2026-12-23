@@ -20,26 +20,8 @@
             {% else %}<div class="stock in"><i class="fas fa-circle-check"></i> In stock</div>{% endif %}
             {% if product.short_specs %}<div class="keyspecs"><b>Highlights:</b> {{ product.short_specs }}</div>{% endif %}
             {% if product.description %}<p style="color:var(--ink-2);margin-bottom:6px">{{ product.description }}</p>{% endif %}
-            {% if product.sizes %}
-            <div class="opt-group" id="sizeGroup" aria-label="Choose size">
-                <span class="opt-label">Size</span>
-                <div class="opt-list">
-                    {% for s in product.sizes %}
-                    <button type="button" class="opt-pill" data-size="{{ s }}" {{ 'aria-pressed="true"' if loop.first }}>{{ s }}</button>
-                    {% endfor %}
-                </div>
-            </div>
-            {% endif %}
-            {% if product.colors %}
-            <div class="opt-group" id="colorGroup" aria-label="Choose color">
-                <span class="opt-label">Color: <b id="colorName">{{ product.colors[0] }}</b></span>
-                <div class="opt-list">
-                    {% for c in product.colors %}
-                    <button type="button" class="opt-pill" data-color="{{ c }}" {{ 'aria-pressed="true"' if loop.first }}>{{ c }}</button>
-                    {% endfor %}
-                </div>
-            </div>
-            {% endif %}
+            {% if product.sizes %}<div class="field" style="margin:14px 0 4px"><label style="font-weight:700;font-size:13px">Size</label>
+                <div id="sizePick" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">{% for sz in product.sizes %}<button type="button" class="lux-pill{{ ' on' if loop.first }}" data-size="{{ sz }}">{{ sz }}</button>{% endfor %}</div></div>{% endif %}
             <div class="buy">
                 <div class="qty"><button type="button" id="qMinus" aria-label="Decrease quantity">−</button><span id="qVal">1</span><button type="button" id="qPlus" aria-label="Increase quantity">+</button></div>
                 <button class="btn" id="addBtn" type="button" style="flex:1" {{ 'disabled' if product.stock <= 0 }}><i class="fas fa-shopping-bag"></i> {{ 'Sold out' if product.stock <= 0 else 'Add to cart' }}</button>
@@ -63,20 +45,13 @@
 <script>
 (() => {
   const {$, cardHTML, bindCards, addToCart, toast} = Store;
-  const P = {{ {'id': product.id, 'name': product.name, 'price': product.price, 'image_url': product.image_url, 'stock': product.stock} | tojson }};
-  let qty = 1; const max = Math.min(10, P.stock);
-  let size = $('#sizeGroup')?.querySelector('[aria-pressed="true"]')?.dataset.size || '';
-  document.querySelectorAll('#sizeGroup .opt-pill').forEach(b => b.addEventListener('click', () => {
-    size = b.dataset.size;
-    document.querySelectorAll('#sizeGroup .opt-pill').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
-  }));
-  document.querySelectorAll('#colorGroup .opt-pill').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('#colorGroup .opt-pill').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
-    $('#colorName').textContent = b.dataset.color;
-  }));
+  const P = {{ {'id': product.id, 'name': product.name, 'price': product.price, 'image_url': product.image_url, 'stock': product.stock, 'sizes': product.sizes} | tojson }};
+  let qty = 1, size = (P.sizes || [])[0] || ''; const max = Math.min(10, P.stock);
+  $('#sizePick')?.addEventListener('click', e => { const b = e.target.closest('[data-size]'); if (!b) return; size = b.dataset.size;
+    document.querySelectorAll('#sizePick [data-size]').forEach(x => x.classList.toggle('on', x === b)); });
   $('#qMinus').onclick = () => { qty = Math.max(1, qty - 1); $('#qVal').textContent = qty; };
   $('#qPlus').onclick = () => { if (qty >= max) return toast(`Maximum available: ${max}`); qty++; $('#qVal').textContent = qty; };
-  $('#addBtn').onclick = () => { addToCart({...P, sizes: {{ product.sizes | tojson }}}, qty, size); Store.openCart(); };
+  $('#addBtn').onclick = () => { addToCart(P, qty, size); Store.openCart(); };
   const wb = $('#wishBtn'), icon = wb.querySelector('i');
   const paint = () => icon.className = (Store.wished(P.id) ? 'fas' : 'far') + ' fa-heart';
   paint(); wb.onclick = () => { const w = Store.read('nexus.wish.v2', []); const on = !w.includes(P.id);

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="lux-hero" aria-label="Latest Collection">
+    <img class="lux-hero-bg" id="heroBgImage" src="/static/uploads/boutique.jpg" onerror="this.style.display='none'" alt="Autumn Winter Collection">
+    <div class="lux-hero-overlay"></div>
+    <div class="container">
+        <div class="lux-hero-content">
+            <span class="lux-hero-kicker" id="heroKicker">AUTUMN / WINTER COLLECTION</span>
+            <h1 class="lux-hero-title" id="heroTitle">Effortless Tailoring &amp; Modern Silhouettes</h1>
+            <p class="lux-hero-copy" id="heroCopy">Discover precision-cut outerwear, fluid silks, and everyday luxury crafted from the world’s finest textiles.</p>
+            <a href="#shop" class="lux-btn-primary" id="heroCta">Shop Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<main class="container" id="shop">
+    <!-- Quick-Access Search & Attribute Filters -->
+    <div class="lux-filter-bar" aria-label="Quick Filters">
+        <div class="lux-filter-group">
+            <span class="lux-filter-label">Department:</span>
+            <button type="button" class="lux-pill on" data-filter-sec="">All</button>
+            <button type="button" class="lux-pill" data-filter-sec="Women">Women</button>
+            <button type="button" class="lux-pill" data-filter-sec="Men">Men</button>
+            <button type="button" class="lux-pill" data-filter-sec="Kids">Kids</button>
+            <button type="button" class="lux-pill" data-filter-sale="1" style="color:#B81D24">Sale</button>
+        </div>
+
+        <div class="lux-filter-group">
+            <span class="lux-filter-label">Size:</span>
+            <button type="button" class="lux-pill" data-filter-size="S">S</button>
+            <button type="button" class="lux-pill" data-filter-size="M">M</button>
+            <button type="button" class="lux-pill" data-filter-size="L">L</button>
+            <button type="button" class="lux-pill" data-filter-size="XL">XL</button>
+        </div>
+
+        <div class="lux-filter-group">
+            <span class="lux-filter-label">Color:</span>
+            <button type="button" class="lux-color-dot" data-filter-color="Black" style="background:#111111" title="Black"></button>
+            <button type="button" class="lux-color-dot" data-filter-color="White" style="background:#FFFFFF" title="White"></button>
+            <button type="button" class="lux-color-dot" data-filter-color="Beige" style="background:#D8CBB8" title="Beige / Cream"></button>
+            <button type="button" class="lux-color-dot" data-filter-color="Navy" style="background:#1E2D4A" title="Navy"></button>
+            <button type="button" class="lux-color-dot" data-filter-color="Olive" style="background:#4A5D4E" title="Olive"></button>
+        </div>
+
+        <div class="lux-filter-group">
+            <span class="lux-filter-label">Max Price: <b id="priceLabel"></b></span>
+            <input type="range" id="priceRange" min="0" max="10000" step="100" value="10000" style="accent-color:#111;cursor:pointer">
+        </div>
+    </div>
+
+    <div class="toolbar" style="margin-bottom:24px;border-bottom:1px solid #E8E5DF;padding-bottom:14px">
+        <div>
+            <h2 id="listTitle" style="font-family:var(--font-serif);font-size:32px;margin:0">Curated Collection</h2>
+            <span class="count" id="resultCount"></span>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center">
+            <select id="catSelectInline" aria-label="Category" style="padding:8px 12px;border:1px solid #E8E5DF;background:#fff;font-size:13px">
+                <option value="">All Categories</option>
+            </select>
+            <select id="sortSelect" aria-label="Sort" style="padding:8px 12px;border:1px solid #E8E5DF;background:#fff;font-size:13px">
+                <option value="featured">Featured</option>
+                <option value="new">New Arrivals</option>
+                <option value="best">Best Sellers</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="grid" id="productsGrid">
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+    </div>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/home.js') }}?v=8"></script>{% endblock %}

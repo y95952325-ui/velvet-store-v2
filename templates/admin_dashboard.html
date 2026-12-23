@@ -74,12 +74,16 @@
                 <div class="form-group"><label for="productPrice">Price *</label><input type="number" id="productPrice" name="price" required step="0.01" min="0.01"></div>
                 <div class="form-group"><label for="productStock">Stock quantity *</label><input type="number" id="productStock" name="stock" required min="0" value="10"></div>
                 <div class="form-group"><label for="productCategory">Category *</label><input id="productCategory" name="category" required placeholder="e.g. Outerwear"></div>
-                <div class="form-group"><label for="productBrand">Brand</label><input id="productBrand" name="brand" placeholder="e.g. Dell"></div>
+                <div class="form-group"><label for="productBrand">Brand</label><input id="productBrand" name="brand" placeholder="e.g. Velvet"></div>
                 <div class="form-group"><label for="productRating">Rating (0–5)</label><input type="number" id="productRating" name="rating" step="0.1" min="0" max="5"></div>
                 <div class="form-group"><label for="productImage">Image (PNG/JPG/WEBP, max 6 MB)</label><input type="file" id="productImage" name="image" accept="image/png,image/jpeg,image/webp,image/gif" class="file-input"><small class="form-hint">Leave empty to keep the current image.</small></div>
-                <div class="form-group span-2"><label for="productShortSpecs">Short specs</label><input id="productShortSpecs" name="short_specs" maxlength="200" placeholder="M3 • 16GB • 512GB SSD"></div>
+                <div class="form-group"><label for="productCompareAt">Compare-at price (sale)</label><input type="number" id="productCompareAt" name="compare_at_price" step="0.01" min="0"></div>
+                <div class="form-group"><label for="productSizes">Sizes (comma separated)</label><input id="productSizes" name="sizes" placeholder="S, M, L, XL"></div>
+                <div class="form-group"><label for="productColors">Colors (comma separated)</label><input id="productColors" name="colors" placeholder="Black, Navy"></div>
+                <div class="form-group"><label for="productImage2">Second image URL (hover)</label><input id="productImage2" name="image_url_2" placeholder="https://… or /static/uploads/…"></div>
+                <div class="form-group span-2"><label for="productShortSpecs">Short specs</label><input id="productShortSpecs" name="short_specs" maxlength="200" placeholder="Wool blend • Relaxed fit"></div>
                 <div class="form-group span-2"><label for="productDescription">Description</label><textarea id="productDescription" name="description" rows="3" maxlength="3000"></textarea></div>
-                <div class="form-group span-2"><label for="productFullSpecs">Full specifications (JSON)</label><textarea id="productFullSpecs" name="full_specs" rows="3" placeholder='{"Screen": "14-inch", "Battery": "18 h"}'></textarea></div>
+                <div class="form-group span-2"><label for="productFullSpecs">Full specifications (JSON)</label><textarea id="productFullSpecs" name="full_specs" rows="3" placeholder='{"Fabric": "100% wool", "Care": "Dry clean"}'></textarea></div>
                 <div class="form-group toggle-group"><label class="toggle-checkbox"><input type="checkbox" id="productIsNew"><span class="toggle-switch"></span><span>New label</span></label></div>
                 <div class="form-group toggle-group"><label class="toggle-checkbox"><input type="checkbox" id="productIsBestseller"><span class="toggle-switch"></span><span>Bestseller</span></label></div>
             </div>

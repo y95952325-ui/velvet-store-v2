@@ -79,7 +79,7 @@ class Config:
     PAYMOB_INTEGRATION_IDS = [x.strip() for x in env("PAYMOB_INTEGRATION_IDS", "").split(",") if x.strip().isdigit()]
     PAYMOB_MODE = env("PAYMOB_MODE", "test").strip().lower()
     PAYMOB_BASE_URL = env("PAYMOB_BASE_URL", "https://accept.paymob.com").rstrip("/")
-    UPLOAD_FOLDER = os.path.join(BASE_DIR, "static", "uploads")
+    UPLOAD_FOLDER = env("UPLOAD_FOLDER", os.path.join(BASE_DIR, "static", "uploads"))
 
 
 app = Flask(__name__)
@@ -262,19 +262,6 @@ def product_dict(row):
     d["image_url_2"] = d.get("image_url_2") or ""
     d["compare_at_price"] = d.get("compare_at_price") or None
     d["on_sale"] = bool(d["compare_at_price"] and d["compare_at_price"] > d.get("price", 0))
-    # Departments for storefront filters: categories map to Women / Men / Kids.
-    category = (d.get("category") or "").lower()
-    name_l = (d.get("name") or "").lower()
-    if "kid" in category or name_l.startswith(("junior", "petit", "mini", "nautical")):
-        d["section"] = "Kids"
-    elif category in ("dresses", "knitwear") or "women" in category:
-        d["section"] = "Women"
-    elif category in ("shirts", "suits") or "men" in category or name_l.endswith("men"):
-        d["section"] = "Men"
-    elif category in ("denim", "outerwear"):
-        d["section"] = "Women"
-    else:
-        d["section"] = "Women"
     return d
 
 

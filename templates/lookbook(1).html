@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Lookbook — {{ cfg.STORE_NAME }}{% endblock %}
+{% block desc %}The {{ cfg.STORE_NAME }} lookbook: styled edits from the current collection. Tap any look to shop the piece.{% endblock %}
+{% block content %}
+<main class="container page lookbook">
+    <header class="lb-head">
+        <small>The {{ cfg.STORE_NAME }} edit</small>
+        <h1>Lookbook — this season's pieces</h1>
+        <p>Eight looks from the current rack. Tap any piece to see the details and add it to your cart.</p>
+    </header>
+
+    <div class="lb-banner"><img src="{{ url_for('static', filename='uploads/boutique.jpg') }}" alt="The {{ cfg.STORE_NAME }} studio" loading="lazy"><div class="lb-banner-text"><b>From the studio</b><span>Photographed in natural light, styled the way we wear it.</span></div></div>
+
+    <section class="lb-grid" aria-label="Lookbook pieces">
+        {% for p in products %}
+        <a class="lb-item {{ 'tall' if loop.index % 5 == 1 else '' }}" href="/product/{{ p.id }}">
+            <img src="{{ p.image_url }}" alt="{{ p.name }}" loading="lazy" onerror="this.onerror=null;this.src='/static/uploads/boutique.jpg'">
+            <span class="lb-cap"><b>{{ p.name }}</b><span>{{ p.brand }} · {{ cfg.CURRENCY }}{{ '{:,.0f}'.format(p.price) }}</span></span>
+        </a>
+        {% endfor %}
+    </section>
+
+    <section class="cta-band" style="margin-top:54px">
+        <h2>Like what you see?</h2>
+        <p>The full collection is one click away.</p>
+        <a class="btn" href="/#shop">Shop all pieces <i class="fas fa-arrow-right"></i></a>
+    </section>
+</main>
+{% endblock %}

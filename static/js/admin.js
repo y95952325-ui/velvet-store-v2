@@ -108,7 +108,7 @@ function editProduct(id) {
   $('#modalTitle').innerText = 'Edit product'; $('#productId').value = p.id;
   const set = (k, v) => { $('#product' + k).value = v ?? ''; };
   set('Name', p.name); set('Price', p.price); set('Stock', p.stock); set('Category', p.category); set('Brand', p.brand);
-  set('Rating', p.rating); set('ShortSpecs', p.short_specs); set('Description', p.description);
+  set('Rating', p.rating); set('CompareAt', p.compare_at_price); set('Sizes', (p.sizes || []).join(', ')); set('Colors', (p.colors || []).join(', ')); set('Image2', p.image_url_2); set('ShortSpecs', p.short_specs); set('Description', p.description);
   set('FullSpecs', p.full_specs && Object.keys(p.full_specs).length ? JSON.stringify(p.full_specs) : '{}');
   $('#productIsNew').checked = p.is_new; $('#productIsBestseller').checked = p.is_bestseller;
   $('#currentImageUrl').value = p.image_url || ''; $('#productModal').classList.add('active');

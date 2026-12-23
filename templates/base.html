@@ -8,9 +8,12 @@
     <meta name="theme-color" content="#111111">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/store.css') }}?v=8">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/luxury.css') }}?v=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}?v=1">
+    {% block og %}{% endblock %}
     {% block head %}{% endblock %}
 </head>
 <body>
@@ -91,6 +94,16 @@
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<button class="chat-fab" id="chatToggle" type="button" aria-label="Open store assistant" aria-expanded="false"><i class="fas fa-comment-dots"></i></button>
+<section class="chat-box" id="chatBox" aria-label="Store assistant" hidden>
+    <header><b>Store Assistant</b><button type="button" id="chatClose" aria-label="Close chat">&times;</button></header>
+    <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
+    <form class="chat-form" id="chatForm" autocomplete="off">
+        <input id="chatInput" maxlength="500" placeholder="اكتب ميزانيتك أو رقم طلبك…" aria-label="Message" dir="auto">
+        <button type="submit" aria-label="Send"><i class="fas fa-paper-plane"></i></button>
+    </form>
+</section>
+
 <script>
 document.getElementById('toggleSearch')?.addEventListener('click', () => {
     const d = document.getElementById('searchDrawer');
@@ -99,7 +112,8 @@ document.getElementById('toggleSearch')?.addEventListener('click', () => {
 });
 </script>
 <script id="nexus-config" type="application/json">{{ {'currency': cfg.CURRENCY, 'freeShip': cfg.FREE_SHIPPING_THRESHOLD, 'shipFee': cfg.SHIPPING_FEE} | tojson }}</script>
-<script src="{{ url_for('static', filename='js/store.js') }}?v=8"></script>
+<script src="{{ url_for('static', filename='js/store.js') }}?v=9"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}?v=1"></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

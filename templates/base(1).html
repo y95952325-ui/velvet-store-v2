@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ cfg.STORE_NAME }} — {{ cfg.STORE_TAGLINE }}{% endblock %}</title>
+    <meta name="description" content="{% block desc %}{{ cfg.STORE_TAGLINE }}. Curated luxury fashion for Men, Women, and Kids.{% endblock %}">
+    <meta name="theme-color" content="#111111">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/store.css') }}?v=8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/luxury.css') }}?v=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}?v=1">
+    {% block og %}{% endblock %}
+    {% block head %}{% endblock %}
+</head>
+<body>
+{% if cfg.ANNOUNCEMENT %}<div class="announce">{{ cfg.ANNOUNCEMENT }}</div>{% endif %}
+
+<header class="lux-header">
+    <div class="container lux-nav-bar">
+        <nav aria-label="Primary">
+            <ul class="lux-nav-links" id="mainNav">
+                <li><a href="/?section=Men" data-sec="Men">Men</a></li>
+                <li><a href="/?section=Women" data-sec="Women">Women</a></li>
+                <li><a href="/?section=Kids" data-sec="Kids">Kids</a></li>
+                <li><a href="/?sale=1" data-sec="Sale" class="sale-link">Sale</a></li>
+                <li><a href="/lookbook">Lookbook</a></li>
+            </ul>
+        </nav>
+
+        <a href="/" class="lux-brand" aria-label="{{ cfg.STORE_NAME }} home">{{ cfg.STORE_NAME }}</a>
+
+        <div class="lux-actions">
+            <button class="lux-icon-btn" id="toggleSearch" type="button" aria-label="Search">
+                <i class="fas fa-magnifying-glass"></i>
+            </button>
+            <a class="lux-icon-btn" href="/?wishlist=1" aria-label="Favorites">
+                <i class="far fa-heart"></i>
+                <b class="badge" id="wishBadge" data-n="0"></b>
+            </a>
+            <button class="lux-icon-btn" id="openCart" type="button" aria-label="Shopping cart">
+                <i class="fas fa-bag-shopping"></i>
+                <b class="badge" id="cartBadge" data-n="0"></b>
+            </button>
+            <a class="lux-icon-btn" href="/track" aria-label="Track order" title="Track order">
+                <i class="far fa-user"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="lux-search-bar" id="searchDrawer">
+        <div class="container">
+            <form class="lux-search-inner" id="searchForm" action="/" method="get" role="search">
+                <i class="fas fa-magnifying-glass" style="color:#666"></i>
+                <input type="search" name="q" id="searchInput" placeholder="Search coats, dresses, shirts, tailored trousers…" autocomplete="off">
+                <select name="cat" id="catSelect" aria-label="Category" style="border:none;background:transparent;font-weight:600;outline:none">
+                    <option value="">All Categories</option>
+                </select>
+                <button type="submit" class="btn" style="background:#111;border-radius:0;padding:10px 22px">Search</button>
+            </form>
+        </div>
+    </div>
+</header>
+
+{% block content %}{% endblock %}
+
+<footer class="site-footer" style="background:#111;color:#FAF9F6;margin-top:80px">
+    <div class="container">
+        <div class="foot-grid">
+            <div>
+                <a class="lux-brand" href="/" style="color:#fff;font-size:26px">{{ cfg.STORE_NAME }}</a>
+                <p style="font-size:14px;max-width:300px;color:#aaa;margin-top:12px">{{ cfg.STORE_TAGLINE }}.</p>
+            </div>
+            <div><h5>Collections</h5><a href="/?section=Women">Women</a><a href="/?section=Men">Men</a><a href="/?section=Kids">Kids</a><a href="/?sale=1">Archive Sale</a></div>
+            <div><h5>Client Care</h5><a href="/track">Track your order</a><a href="/about">Our Story</a><a href="/contact">Contact</a><a href="/policies/shipping-returns">Shipping &amp; returns</a></div>
+            <div><h5>Concierge</h5>
+                {% if cfg.SUPPORT_PHONE %}<a href="tel:{{ cfg.SUPPORT_PHONE }}">{{ cfg.SUPPORT_PHONE }}</a>{% endif %}
+                {% if cfg.SUPPORT_EMAIL %}<a href="mailto:{{ cfg.SUPPORT_EMAIL }}">{{ cfg.SUPPORT_EMAIL }}</a>{% endif %}
+                <a href="/policies/privacy">Privacy &amp; Terms</a>
+            </div>
+        </div>
+        <div class="copy" style="border-top-color:#262626"><span>&copy; {{ year }} {{ cfg.STORE_NAME }}. All rights reserved.</span><span>Complimentary delivery over {{ cfg.CURRENCY }}{{ '{:,.0f}'.format(cfg.FREE_SHIPPING_THRESHOLD) }}</span></div>
+    </div>
+</footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart" aria-hidden="true">
+    <header><h2>Shopping Bag</h2><button class="x" id="closeCart" type="button" aria-label="Close cart">&times;</button></header>
+    <div class="body" id="cartBody"></div>
+    <footer id="cartFoot"></footer>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<button class="chat-fab" id="chatToggle" type="button" aria-label="Open store assistant" aria-expanded="false"><i class="fas fa-comment-dots"></i></button>
+<section class="chat-box" id="chatBox" aria-label="Store assistant" hidden>
+    <header><b>Store Assistant</b><button type="button" id="chatClose" aria-label="Close chat">&times;</button></header>
+    <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
+    <form class="chat-form" id="chatForm" autocomplete="off">
+        <input id="chatInput" maxlength="500" placeholder="اكتب ميزانيتك أو رقم طلبك…" aria-label="Message" dir="auto">
+        <button type="submit" aria-label="Send"><i class="fas fa-paper-plane"></i></button>
+    </form>
+</section>
+
+<script>
+document.getElementById('toggleSearch')?.addEventListener('click', () => {
+    const d = document.getElementById('searchDrawer');
+    d.classList.toggle('open');
+    if (d.classList.contains('open')) document.getElementById('searchInput')?.focus();
+});
+</script>
+<script id="nexus-config" type="application/json">{{ {'currency': cfg.CURRENCY, 'freeShip': cfg.FREE_SHIPPING_THRESHOLD, 'shipFee': cfg.SHIPPING_FEE} | tojson }}</script>
+<script src="{{ url_for('static', filename='js/store.js') }}?v=9"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}?v=1"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
